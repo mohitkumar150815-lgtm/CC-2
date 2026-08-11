@@ -1,0 +1,98 @@
+Experiment:2.1
+
+AIM: Given a sorted array of distinct integers and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order.
+
+Algo:left = 0 aur right = len(nums) - 1 set karo.
+Jab tak left <= right:
+mid = (left + right) // 2
+Agar nums[mid] == target, mid return karo.
+Agar nums[mid] < target, target right side mein hoga → left = mid + 1.
+Agar nums[mid] > target, target left side mein hoga → right = mid - 1.
+Agar target nahi mila, loop ke end par left wahi index hoga jahan target insert hona chahiye.
+left return karo
+
+Code:def searchInsert(nums, target):
+    left = 0
+    right = len(nums) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if nums[mid] == target:
+            return mid
+
+        elif nums[mid] < target:
+            left = mid + 1
+
+        else:
+            right = mid - 1
+
+    return left
+
+Experiment:2.2
+
+Aim:Implement a first in first out (FIFO) queue using only two stacks. The implemented queue should support all the functions of a normal queue (push, peek, pop, and empty)
+
+Algo:Step 1: Initialize
+
+Create two empty stacks:
+
+stack1 = []
+stack2 = []
+Step 2: Push Operation
+Receive the element x.
+Push x into stack1.
+The element is added to the rear of the queue.
+Step 3: Pop Operation
+Check whether stack2 is empty.
+If stack2 is empty, transfer all elements from stack1 to stack2.
+This reverses the order of the elements.
+Remove and return the top element of stack2.
+Step 4: Peek Operation
+Check whether stack2 is empty.
+If it is empty, transfer all elements from stack1 to stack2.
+Return the top element of stack2 without removing it.
+Step 5: Empty Operation
+Check whether both stack1 and stack2 are empty.
+If both are empty, return True.
+Otherwise, return False.
+
+Code:
+class MyQueue:
+
+    def __init__(self):
+        self.stack1 = []
+        self.stack2 = []
+
+    def push(self, x):
+        self.stack1.append(x)
+
+    def pop(self):
+        self.move_elements()
+        return self.stack2.pop()
+
+    def peek(self):
+        self.move_elements()
+        return self.stack2[-1]
+
+    def empty(self):
+        return len(self.stack1) == 0 and len(self.stack2) == 0
+
+    def move_elements(self):
+        if not self.stack2:
+            while self.stack1:
+                self.stack2.append(self.stack1.pop())
+
+
+# Creating a queue
+myQueue = MyQueue()
+
+# Performing queue operations
+myQueue.push(1)
+myQueue.push(2)
+
+print("Front element:", myQueue.peek())
+print("Removed element:", myQueue.pop())
+print("Is queue empty?", myQueue.empty())
+
+
